@@ -1,0 +1,17 @@
+{
+  "type": "function",
+  "name": "search_underwriting_sops",
+  "description": "Search the user's authorized underwriting SOP library for relevant procedures.",
+  "strict": true,
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "A short search phrase containing 2 to 80 letters, numbers, or spaces."
+      }
+    },
+    "required": ["query"],
+    "additionalProperties": false
+  }
+}

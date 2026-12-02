@@ -1,0 +1,143 @@
+<mxfile host="65bd71144e">
+    <diagram id="obo-function-flow" name="OBO Function-Call and Token Flow">
+        <mxGraphModel dx="1272" dy="902" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1220" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#17365D;" value="OBO Function-Call and Token Flow" vertex="1">
+                    <mxGeometry height="40" width="1100" x="40" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="subtitle" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#526579;" value="Both agents request the same function; the API-owned executor performs OBO and Graph retrieval." vertex="1">
+                    <mxGeometry height="28" width="1700" x="40" y="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="tokenLegend" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#526579;" value="Token markers show direction and audience. Workload tokens authenticate service endpoints; they are not model input. The request handle is not a token." vertex="1">
+                    <mxGeometry height="26" width="1800" x="40" y="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="underwriter" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#6C8EBF;fontSize=15;fontStyle=1;fontColor=#17365D;" value="Underwriter&#xa;Entra sign-in" vertex="1">
+                    <mxGeometry height="90" width="170" x="45" y="365" as="geometry"/>
+                </mxCell>
+                <mxCell id="api" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=14;fontColor=#274E13;spacing=8;" value="ASP.NET Core API&#xa;&#xa;Validate token + session owner&#xa;Reauthorize old source IDs&#xa;Restore completed text turns&#xa;Invoke agent with store:false" vertex="1">
+                    <mxGeometry height="170" width="250" x="350" y="330" as="geometry"/>
+                </mxCell>
+                <mxCell id="state" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;spacing=8;" value="Private application Cosmos / East US 2&#xa;24-hour idle chat / ETag turn lease&#xa;2-minute encrypted callback / fixed expiry&#xa;Dedicated Key Vault key; no tokens in chat" vertex="1">
+                    <mxGeometry height="115" width="300" x="300" y="800" as="geometry"/>
+                </mxCell>
+                <mxCell id="restoreState" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#6C8EBF;fontSize=11;exitX=0.4;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;startArrow=block;startFill=1;" target="state" value="Restore / save completed turn">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="prompt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=14;fontColor=#17365D;spacing=8;" value="Prompt agent&#xa;&#xa;Returns function_call&#xa;API executes tool and sends&#xa;matching function_call_output" vertex="1">
+                    <mxGeometry height="120" width="250" x="845" y="185" as="geometry"/>
+                </mxCell>
+                <mxCell id="hosted" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=14;fontColor=#17365D;spacing=8;" value="Hosted .NET agent&#xa;&#xa;Model requests function&#xa;Calls API executor with workload&#xa;identity + request handle&#xa;Returns result to model" vertex="1">
+                    <mxGeometry height="140" width="250" x="845" y="435" as="geometry"/>
+                </mxCell>
+                <mxCell id="executor" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=14;fontColor=#274E13;spacing=8;" value="API-owned function executor&#xa;&#xa;Validate tool name and args&#xa;Resolve protected assertion for callback&#xa;Perform OBO + Graph calls" vertex="1">
+                    <mxGeometry height="165" width="260" x="1350" y="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="entra" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=14;fontColor=#6F5616;spacing=8;" value="Microsoft Entra ID&#xa;&#xa;Confidential client + user assertion&#xa;OBO delegated token for Graph&#xa;Graph .default scope" vertex="1">
+                    <mxGeometry height="130" width="280" x="1800" y="250" as="geometry"/>
+                </mxCell>
+                <mxCell id="graph" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#82B366;fontSize=13;fontColor=#274E13;spacing=8;" value="Microsoft Graph v1.0&#xa;&#xa;Search: delegated user token&#xa;Read SharePoint file as same user&#xa;Handle 302 download URL securely" vertex="1">
+                    <mxGeometry height="135" width="280" x="1800" y="570" as="geometry"/>
+                </mxCell>
+                <mxCell id="promptLane" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#A6BBD0;dashed=1;dashPattern=8 4;verticalAlign=top;spacingTop=8;fontSize=14;fontStyle=1;fontColor=#36546F;" value="Prompt agent path" vertex="1">
+                    <mxGeometry height="200" width="300" x="820" y="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="hostedLane" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#A6BBD0;dashed=1;dashPattern=8 4;verticalAlign=top;spacingTop=8;fontSize=14;fontStyle=1;fontColor=#36546F;" value="Hosted agent path" vertex="1">
+                    <mxGeometry height="210" width="300" x="820" y="390" as="geometry"/>
+                </mxCell>
+                <mxCell id="boundary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDE9E7;strokeColor=#B85450;fontSize=14;fontColor=#7A2926;spacing=10;" value="Security invariant: function arguments contain only a bounded SOP query, never user IDs, source URLs or KQL. User assertions, delegated Graph tokens and preauthenticated download URLs never enter model-visible input/output. Verified SharePoint citation URLs may be returned." vertex="1">
+                    <mxGeometry height="90" width="1450" x="670" y="900" as="geometry"/>
+                </mxCell>
+                <mxCell id="note" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontColor=#526579;" value="The Prompt Agent uses the API-owned tool loop.&amp;nbsp;&lt;div&gt;The Hosted Agent uses its workload identity and a short-lived handle for the API callback; neither path sends the user&#39;s assertion or Graph token to the agent.&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="65" width="390" x="1710" y="1010" as="geometry"/>
+                </mxCell>
+                <mxCell id="result" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontColor=#526579;" value="Only authorized excerpts and citations return to the requesting agent as function output." vertex="1">
+                    <mxGeometry height="45" width="700" x="1300" y="730" as="geometry"/>
+                </mxCell>
+                <mxCell id="tokenKey" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F5F8FC;strokeColor=#7F9DB9;fontSize=13;fontColor=#20344A;spacing=10;align=left;verticalAlign=middle;" value="TOKEN KEY&#xa;User API token / assertion — authenticates the user to the API; the API presents it to Entra for OBO.&#xa;API workload token — authenticates the API when invoking Foundry; represents the application, not the user.&#xa;Hosted workload token — authenticates the hosted agent&#39;s callback to the API; not a Graph token.&#xa;Delegated Graph token — issued by Entra through OBO; the API uses it to access Graph as the user.&#xa;The short-lived request handle is opaque callback context, not a token." vertex="1">
+                    <mxGeometry height="120" width="650" x="670" y="1000" as="geometry"/>
+                </mxCell>
+                <mxCell id="userApiToken" parent="1" style="rounded=1;arcSize=20;whiteSpace=wrap;html=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;fontStyle=1;fontColor=#17365D;" value="User API token →" vertex="1">
+                    <mxGeometry height="30" width="130" x="217" y="365" as="geometry"/>
+                </mxCell>
+                <mxCell id="promptWorkloadToken" parent="1" style="rounded=1;arcSize=20;whiteSpace=wrap;html=0;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;fontStyle=1;fontColor=#432B50;" value="API&#39;s Foundry token →" vertex="1">
+                    <mxGeometry height="30" width="180" x="630" y="205" as="geometry"/>
+                </mxCell>
+                <mxCell id="hostedRequestWorkloadToken" parent="1" style="rounded=1;arcSize=20;whiteSpace=wrap;html=0;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;fontStyle=1;fontColor=#432B50;" value="API&#39;s Foundry token →" vertex="1">
+                    <mxGeometry height="30" width="180" x="625" y="525" as="geometry"/>
+                </mxCell>
+                <mxCell id="callbackWorkloadToken" parent="1" style="rounded=1;arcSize=20;whiteSpace=wrap;html=0;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;fontStyle=1;fontColor=#432B50;" value="Hosted token for API →" vertex="1">
+                    <mxGeometry height="30" width="190" x="1135" y="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="oboAssertion" parent="1" style="rounded=1;arcSize=20;whiteSpace=wrap;html=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;fontStyle=1;fontColor=#17365D;" value="User assertion (API token) →" vertex="1">
+                    <mxGeometry height="30" width="190" x="1595" y="210" as="geometry"/>
+                </mxCell>
+                <mxCell id="oboGraphToken" parent="1" style="rounded=1;arcSize=20;whiteSpace=wrap;html=0;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=12;fontStyle=1;fontColor=#274E13;" value="Delegated Graph token ←" vertex="1">
+                    <mxGeometry height="30" width="170" x="1615" y="255" as="geometry"/>
+                </mxCell>
+                <mxCell id="graphToken" parent="1" style="rounded=1;arcSize=20;whiteSpace=wrap;html=0;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=12;fontStyle=1;fontColor=#274E13;" value="Delegated Graph token →" vertex="1">
+                    <mxGeometry height="30" width="170" x="1515" y="610" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="underwriter" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#6C8EBF;fontSize=12;fontColor=#36546F;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.47;entryDx=0;entryDy=0;" target="api" value="Question">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#6C8EBF;fontSize=12;fontColor=#36546F;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;startArrow=block;startFill=1;" target="prompt" value="Request / tool call / output">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="720" y="372.5"/>
+                            <mxPoint x="720" y="245"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#6C8EBF;fontSize=12;fontColor=#36546F;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="hosted" value="Hosted request + handle">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="735" y="449"/>
+                            <mxPoint x="735" y="505"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#82B366;fontSize=12;fontColor=#274E13;labelBackgroundColor=#FFFFFF;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.79;entryDx=0;entryDy=0;startArrow=block;startFill=1;" target="executor" value="Prompt: execute tool / result">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="550" y="680"/>
+                            <mxPoint x="1280" y="680"/>
+                            <mxPoint x="1280" y="550"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="hosted" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#82B366;fontSize=12;fontColor=#274E13;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;startArrow=block;startFill=1;" target="executor" value="Callback / output">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1220" y="505"/>
+                            <mxPoint x="1220" y="469.5"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" source="executor" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#D6B656;fontSize=12;fontColor=#6F5616;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.22;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;startArrow=block;startFill=1;" target="entra" value="OBO exchange">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1680" y="456.3"/>
+                            <mxPoint x="1680" y="315"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e8" edge="1" parent="1" source="executor" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#82B366;fontSize=12;fontColor=#274E13;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.73;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;startArrow=block;startFill=1;" target="graph" value="Search / content">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1700" y="540.45"/>
+                            <mxPoint x="1700" y="637.5"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="sharepoint" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=14;fontColor=#432B50;spacing=8;" value="SharePoint Online&#xa;&#xa;Approved SOP library&#xa;User-authorized files" vertex="1">
+                    <mxGeometry height="105" width="180" x="2180" y="585" as="geometry"/>
+                </mxCell>
+                <mxCell id="graphSharePoint" edge="1" parent="1" source="graph" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#9673A6;fontSize=12;fontColor=#432B50;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="sharepoint" value="User access">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

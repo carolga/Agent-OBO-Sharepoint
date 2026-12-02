@@ -1,0 +1,17 @@
+SYNTHETIC TEST FIXTURE - NOT REAL UNDERWRITING POLICY
+Do not use this document for actual loans or applicants.
+
+SOP ID: TEST-SOP-102
+Title: Demo gift-funds documentation
+Revision: 1.0
+Status: Approved (synthetic test value only)
+Effective date: 2026-07-01
+Program: Test Home Program
+Jurisdiction: Test jurisdiction
+Owner: Demo Policy Owner
+
+For a fictional test case, check for both a mock gift attestation and a mock
+transfer record. Compare their test labels. If either placeholder is missing
+or the labels disagree, refer the case to the Demo Policy Owner.
+
+These are fabricated test artifacts, not requirements for real loans.

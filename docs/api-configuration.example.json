@@ -1,0 +1,30 @@
+{
+  "AzureAd": {
+    "Instance": "https://login.microsoftonline.com/",
+    "TenantId": "<tenant-guid>",
+    "ClientId": "<api-application-guid>"
+  },
+  "Poc": {
+    "BrowserClientId": "<browser-application-guid>",
+    "AllowedUserIds": [
+      "<approved-test-user-object-guid>"
+    ],
+    "CertificateThumbprint": "<40-character-hex-thumbprint>",
+    "CertificateVaultUri": "",
+    "CertificateSecretName": "",
+    "CertificateSecretVersion": "",
+    "SiteId": "<approved-sharepoint-site-id>",
+    "LibraryDriveId": "<approved-sharepoint-drive-id>",
+    "LibraryUrl": "https://<tenant>.sharepoint.com/sites/<approved-site>/<library>"
+  },
+  "Agents": {
+    "ProjectEndpoint": "https://<foundry-resource>.services.ai.azure.com/api/projects/<project>",
+    "PromptAgentName": "underwriting-sop-prompt",
+    "HostedAgentName": "underwriting-sop-hosted"
+  },
+  "State": {
+    "Endpoint": "",
+    "DatabaseName": "underwriting-sessions",
+    "CallbackKeyId": ""
+  }
+}

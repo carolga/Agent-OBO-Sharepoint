@@ -1,0 +1,40 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.azure/
+**/appsettings.Local.json
+**/appsettings.Development.json
+*.pfx
+*.p12
+*.key
+
+# .NET and IDE output
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+TestResults/
+**/node_modules/
+**/dist/
+
+# Local agent caches, traces and evaluation output
+**/.foundry/results/
+**/.foundry/datasets/
+**/.foundry/suites/
+**/.foundry/evaluators/
+artifacts/
+logs/
+
+# Terraform working files and potentially sensitive state
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
+
+# Local deployment bundle; keep it out of source control.
+/underwriting-api-phase1-private.tar

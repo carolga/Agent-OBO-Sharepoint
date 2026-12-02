@@ -1,0 +1,19 @@
+SYNTHETIC TEST FIXTURE - NOT REAL UNDERWRITING POLICY
+Do not use this document for actual loans or applicants.
+
+SOP ID: TEST-SOP-101
+Title: Demo self-employment income verification
+Revision: 2.0
+Status: Approved (synthetic test value only)
+Effective date: 2026-07-01
+Program: Test Home Program
+Jurisdiction: Test jurisdiction
+Owner: Demo Policy Owner
+Supersedes: TEST-SOP-101 revision 1.0
+
+For a fictional test case, compare the placeholder earnings worksheet with
+the placeholder employment confirmation. If the test labels disagree or a
+placeholder is missing, mark the case "Needs demo review" and refer it to the
+Demo Policy Owner.
+
+This fixture contains no real eligibility rules, thresholds, or borrower data.

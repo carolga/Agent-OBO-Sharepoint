@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="AgentAssets\underwriting-sop-instructions.md"
+                      LogicalName="Underwriting.Contracts.Prompts.underwriting-sop-instructions.md" />
+    <EmbeddedResource Include="AgentAssets\search_underwriting_sops.json"
+                      LogicalName="Underwriting.Contracts.Tools.search_underwriting_sops.json" />
+  </ItemGroup>
+
+</Project>

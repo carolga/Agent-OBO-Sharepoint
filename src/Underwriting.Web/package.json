@@ -1,0 +1,18 @@
+{
+  "name": "underwriting.web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local delegated SharePoint retrieval POC",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test"
+  },
+  "type": "module",
+  "dependencies": {
+    "@azure/msal-browser": "^5.29.1"
+  },
+  "devDependencies": {
+    "vite": "^8.3.8"
+  }
+}

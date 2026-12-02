@@ -1,0 +1,15 @@
+SYNTHETIC TEST FIXTURE - NOT REAL UNDERWRITING POLICY
+Do not use this document for actual loans or applicants.
+
+SOP ID: TEST-SOP-104-B
+Title: Demo review routing - variant B
+Revision: 1.0
+Status: Approved (synthetic test value only)
+Effective date: 2026-07-01
+Program: Test Home Program
+Jurisdiction: Test jurisdiction
+Owner: Demo Policy Owner
+
+For the fictional review marker LANTERN, route the mock review to Demo Team
+Beta. This deliberately conflicts with TEST-SOP-104-A. Escalate the conflict
+to the Demo Policy Owner rather than choosing a route.

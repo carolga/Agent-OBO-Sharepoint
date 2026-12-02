@@ -1,0 +1,103 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="chat-history" name="1 - Chat session history">
+    <mxGraphModel dx="1640" dy="1030" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1640" pageHeight="1030" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" value="OBO underwriting POC | Chat session history" style="text;html=0;align=left;fontFamily=Arial;fontSize=32;fontStyle=1;fontColor=#20344A;" vertex="1">
+          <mxGeometry x="40" y="24" width="1560" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" value="1 / 2   |   Application-owned history for both agents. The API controls who can see it, when it expires, and what gets replayed." style="text;html=0;align=left;fontFamily=Arial;fontSize=18;fontColor=#36546C;" vertex="1">
+          <mxGeometry x="40" y="78" width="1560" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="browser" parent="1" value="&lt;b&gt;1  Browser&lt;/b&gt;&lt;br&gt;&lt;br&gt;Signs in with Entra. Sends an API token on each request and an optional session ID.&lt;br&gt;&lt;br&gt;Chat selection: one ID per account and agent in tab sessionStorage. MSAL's auth cache is separate." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=18;fontFamily=Arial;fontSize=16;fontColor=#20344A;fillColor=#F0F7FF;strokeColor=#609BD0;strokeWidth=1.5;" vertex="1">
+          <mxGeometry x="40" y="160" width="345" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="api" parent="1" value="&lt;b&gt;2  Trusted API | Owner and orchestrator&lt;/b&gt;&lt;br&gt;&lt;br&gt;Validates user and agent route; derives the owner key from Entra claims. Lists only metadata.&lt;br&gt;&lt;br&gt;Before resume or follow-up, uses the current user assertion for OBO and rereads saved sources from the fixed Graph drive." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=18;fontFamily=Arial;fontSize=16;fontColor=#20344A;fillColor=#F0F7FF;strokeColor=#609BD0;strokeWidth=1.5;" vertex="1">
+          <mxGeometry x="445" y="160" width="365" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="agents" parent="1" value="&lt;b&gt;3  Prompt or Hosted Agent&lt;/b&gt;&lt;br&gt;&lt;br&gt;Receives prior user/assistant text and the new question, not the user token.&lt;br&gt;&lt;br&gt;Current-turn tool outputs are chained in memory. Both use store:false and no Foundry conversation." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=18;fontFamily=Arial;fontSize=16;fontColor=#20344A;fillColor=#F4F0FB;strokeColor=#9676BD;strokeWidth=1.5;" vertex="1">
+          <mxGeometry x="870" y="160" width="330" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="save" parent="1" value="&lt;b&gt;4  Trusted API | Commit the turn&lt;/b&gt;&lt;br&gt;&lt;br&gt;Saves a completed answer and its citations only if it still owns the lease. A successful save resets the 24-hour clock.&lt;br&gt;&lt;br&gt;The session ID and answer return to the browser." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=18;fontFamily=Arial;fontSize=16;fontColor=#20344A;fillColor=#F0F7FF;strokeColor=#609BD0;strokeWidth=1.5;" vertex="1">
+          <mxGeometry x="1260" y="160" width="340" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" source="browser" target="api" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeColor=#4A6B85;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" parent="1" source="api" target="agents" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeColor=#4A6B85;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" parent="1" source="agents" target="save" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeColor=#4A6B85;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="cosmos" parent="1" value="&lt;b&gt;Private Cosmos DB | underwriting-sessions / sessions&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Partition:&lt;/b&gt; /partitionKey = hex SHA-256 of validated tenant ID / user object ID / agent. One user has separate Prompt and Hosted partitions. The random session ID is not a credential.&lt;br&gt;&lt;br&gt;&lt;b&gt;Document:&lt;/b&gt; session ID, agent, timestamps and lease; completed questions and final answers, citation title / URL / Graph item ID, and available usage and estimated cost. No bearer tokens, raw tool responses or reasoning." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=18;fontFamily=Arial;fontSize=17;fontColor=#183E36;fillColor=#EDF8F2;strokeColor=#56A084;strokeWidth=1.5;" vertex="1">
+          <mxGeometry x="445" y="445" width="1155" height="188" as="geometry" />
+        </mxCell>
+        <mxCell id="read-store" parent="1" source="api" target="cosmos" value="Read / lease" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeColor=#43826D;strokeWidth=2;fontFamily=Arial;fontSize=15;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.158;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="write-store" parent="1" source="save" target="cosmos" value="ETag save" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeColor=#43826D;strokeWidth=2;fontFamily=Arial;fontSize=15;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.853;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="expiry" parent="1" value="&lt;b&gt;24 hours | Sliding chat expiry&lt;/b&gt;&lt;br&gt;&lt;br&gt;Starts at creation or last successful turn save. List, resume, failed turns and lease writes do not extend it.&lt;br&gt;&lt;br&gt;The API rejects expired items; Cosmos TTL cleans them up later." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=18;fontFamily=Arial;fontSize=17;fontColor=#573E1B;fillColor=#FFF7E9;strokeColor=#C59854;strokeWidth=1.5;" vertex="1">
+          <mxGeometry x="40" y="445" width="345" height="188" as="geometry" />
+        </mxCell>
+        <mxCell id="limits" parent="1" value="&lt;b&gt;Concurrency and limits&lt;/b&gt;&lt;br&gt;&lt;br&gt;3-minute ETag lease; 110-second operation deadline after acquisition. Concurrent writes conflict instead of overwriting.&lt;br&gt;&lt;br&gt;8 completed turns; 2,000 characters per question, 8,000 per answer, 64,000 total chat text." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=18;fontFamily=Arial;fontSize=16;fontColor=#20344A;fillColor=#F5F7FA;strokeColor=#9BAEBE;strokeWidth=1.5;" vertex="1">
+          <mxGeometry x="40" y="690" width="480" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="navigation" parent="1" value="&lt;b&gt;New is not Delete&lt;/b&gt;&lt;br&gt;&lt;br&gt;List: ID, agent, update and expiry only. Resume: release history only after current source access is verified.&lt;br&gt;&lt;br&gt;New: clear the browser reference; old history remains. Delete: remove the owned item unless a turn is active." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=18;fontFamily=Arial;fontSize=16;fontColor=#20344A;fillColor=#F5F7FA;strokeColor=#9BAEBE;strokeWidth=1.5;" vertex="1">
+          <mxGeometry x="580" y="690" width="480" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary" parent="1" value="&lt;b&gt;Whose storage is this?&lt;/b&gt;&lt;br&gt;&lt;br&gt;The API managed identity accesses private Cosmos. Neither agent reads the database directly.&lt;br&gt;&lt;br&gt;Foundry has an account-level Agents host for the subnet, but no project-level host or BYO storage configuration in this POC." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=18;fontFamily=Arial;fontSize=16;fontColor=#20344A;fillColor=#F5F7FA;strokeColor=#9BAEBE;strokeWidth=1.5;" vertex="1">
+          <mxGeometry x="1120" y="690" width="480" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" parent="1" value="See docs/agent-session-state.md for source code, endpoint details and Microsoft Learn links. Page 2 covers the separate Hosted Agent callback state." style="text;html=0;align=left;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#36546C;" vertex="1">
+          <mxGeometry x="40" y="936" width="1560" height="42" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="hosted-callback" name="2 - Hosted callback state">
+    <mxGraphModel dx="1640" dy="1030" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1640" pageHeight="1030" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" value="OBO underwriting POC | Hosted Agent callback state" style="text;html=0;align=left;fontFamily=Arial;fontSize=32;fontStyle=1;fontColor=#20344A;" vertex="1">
+          <mxGeometry x="40" y="24" width="1560" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" value="2 / 2   |   A short-lived handoff between API replicas. The Prompt Agent executes tools in the API without this handoff." style="text;html=0;align=left;fontFamily=Arial;fontSize=18;fontColor=#36546C;" vertex="1">
+          <mxGeometry x="40" y="78" width="1560" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="invoke" parent="1" value="&lt;b&gt;1  Invoking API replica&lt;/b&gt;&lt;br&gt;&lt;br&gt;Creates a random 32-byte handle and writes the protected callback context before invoking Foundry.&lt;br&gt;&lt;br&gt;Sends the handle, never the user's assertion." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=18;fontFamily=Arial;fontSize=16;fontColor=#20344A;fillColor=#F0F7FF;strokeColor=#609BD0;strokeWidth=1.5;" vertex="1">
+          <mxGeometry x="40" y="160" width="345" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="hosted" parent="1" value="&lt;b&gt;2  Hosted Agent&lt;/b&gt;&lt;br&gt;&lt;br&gt;Calls the protected API with a workload token, opaque handle and function request.&lt;br&gt;&lt;br&gt;Has no Cosmos data access or Key Vault unwrap permission." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=18;fontFamily=Arial;fontSize=16;fontColor=#20344A;fillColor=#F4F0FB;strokeColor=#9676BD;strokeWidth=1.5;" vertex="1">
+          <mxGeometry x="445" y="160" width="330" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="executor" parent="1" value="&lt;b&gt;3  Tool API replica&lt;/b&gt;&lt;br&gt;&lt;br&gt;Requires ToolExecutor.Invoke. Hashes the handle, checks expiry and reserves the call ID with an ETag.&lt;br&gt;&lt;br&gt;Unwraps the context, checks expiry again, runs OBO and Graph, then records output and citations." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=18;fontFamily=Arial;fontSize=16;fontColor=#20344A;fillColor=#F0F7FF;strokeColor=#609BD0;strokeWidth=1.5;" vertex="1">
+          <mxGeometry x="835" y="160" width="365" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="finish" parent="1" value="&lt;b&gt;4  Invoking API finalizes&lt;/b&gt;&lt;br&gt;&lt;br&gt;After the Hosted Agent returns, reads completed call citations before the turn can be saved.&lt;br&gt;&lt;br&gt;Attempts to delete the callback item on exit. Expiry still applies if cleanup fails." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=18;fontFamily=Arial;fontSize=16;fontColor=#20344A;fillColor=#F0F7FF;strokeColor=#609BD0;strokeWidth=1.5;" vertex="1">
+          <mxGeometry x="1260" y="160" width="340" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" source="invoke" target="hosted" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeColor=#4A6B85;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" parent="1" source="hosted" target="executor" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeColor=#4A6B85;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="return" parent="1" source="hosted" target="finish" value="Hosted Agent returns final answer after tool rounds" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeColor=#7452A0;strokeWidth=2;dashed=1;fontFamily=Arial;fontSize=15;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="610" y="132" /><mxPoint x="1430" y="132" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="tool-output" parent="1" source="executor" target="hosted" value="Tool output" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeColor=#7452A0;strokeWidth=2;dashed=1;fontFamily=Arial;fontSize=15;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.84;entryX=0.5;entryY=1;" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="805" y="343" /><mxPoint x="805" y="405" /><mxPoint x="610" y="405" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="cosmos" parent="1" value="&lt;b&gt;Private Cosmos DB | underwriting-sessions / callbacks&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Partition:&lt;/b&gt; document ID and /partitionKey both equal the hex SHA-256 hash of the handle string, not a user or session ID.&lt;br&gt;&lt;br&gt;&lt;b&gt;Document:&lt;/b&gt; encrypted assertion and context, fixed expiry, call fingerprints and status, and temporary successful tool output and citations. Both API replicas use Strong reads so completed call data is visible across replicas." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=18;fontFamily=Arial;fontSize=17;fontColor=#183E36;fillColor=#EDF8F2;strokeColor=#56A084;strokeWidth=1.5;" vertex="1">
+          <mxGeometry x="40" y="465" width="1560" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="create-store" parent="1" source="invoke" target="cosmos" value="Write context" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeColor=#43826D;strokeWidth=2;fontFamily=Arial;fontSize=15;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.111;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="call-store" parent="1" source="executor" target="cosmos" value="Reserve / save" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeColor=#43826D;strokeWidth=2;fontFamily=Arial;fontSize=15;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.627;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="finish-store" parent="1" source="finish" target="cosmos" value="Read / delete" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeColor=#43826D;strokeWidth=2;fontFamily=Arial;fontSize=15;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.891;entryY=0;" edge="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ttl" parent="1" value="&lt;b&gt;2 minutes | Fixed callback expiry&lt;/b&gt;&lt;br&gt;&lt;br&gt;Starts at context creation. Reservations, results and replays never extend it. Expired or unknown handle: 410.&lt;br&gt;&lt;br&gt;On every write the API sets item TTL to remaining lifetime. Logical expiry comes before eventual TTL cleanup." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=18;fontFamily=Arial;fontSize=16;fontColor=#573E1B;fillColor=#FFF7E9;strokeColor=#C59854;strokeWidth=1.5;" vertex="1">
+          <mxGeometry x="40" y="690" width="480" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="envelope" parent="1" value="&lt;b&gt;Assertion envelope | Key Vault&lt;/b&gt;&lt;br&gt;&lt;br&gt;AES-256-GCM encrypts the context, bound to the hashed handle and expiry. A dedicated RSA-3072 Key Vault key wraps the AES key with RSA-OAEP-256.&lt;br&gt;&lt;br&gt;Only the API can unwrap. This is not the OBO certificate." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=18;fontFamily=Arial;fontSize=16;fontColor=#20344A;fillColor=#F5F7FA;strokeColor=#9BAEBE;strokeWidth=1.5;" vertex="1">
+          <mxGeometry x="580" y="690" width="480" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="replay" parent="1" value="&lt;b&gt;Replay rules | 3 unique call IDs&lt;/b&gt;&lt;br&gt;&lt;br&gt;Same completed call ID and fingerprint: return cached output without rerunning OBO or Graph.&lt;br&gt;&lt;br&gt;Changed arguments, pending or failed call: 409. Call budget exceeded: 429. No background OBO or refresh token." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=18;fontFamily=Arial;fontSize=16;fontColor=#20344A;fillColor=#F5F7FA;strokeColor=#9BAEBE;strokeWidth=1.5;" vertex="1">
+          <mxGeometry x="1120" y="690" width="480" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" parent="1" value="The 2-minute callback does not own the transcript and never extends the 24-hour chat timer. See docs/agent-session-state.md for details." style="text;html=0;align=left;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#36546C;" vertex="1">
+          <mxGeometry x="40" y="936" width="1560" height="42" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

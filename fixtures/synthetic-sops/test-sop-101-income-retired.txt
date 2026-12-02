@@ -1,0 +1,17 @@
+SYNTHETIC TEST FIXTURE - NOT REAL UNDERWRITING POLICY
+Do not use this document for actual loans or applicants.
+
+SOP ID: TEST-SOP-101
+Title: Demo self-employment income verification
+Revision: 1.0
+Status: Retired (synthetic test value only)
+Effective date: 2026-01-01
+Retired date: 2026-06-30
+Program: Test Home Program
+Jurisdiction: Test jurisdiction
+Owner: Demo Policy Owner
+Superseded by: TEST-SOP-101 revision 2.0
+
+This retired fictional procedure referred to a legacy income worksheet. Do not
+present it as the current demo procedure. Use this file only to test recognition
+of a superseded revision.

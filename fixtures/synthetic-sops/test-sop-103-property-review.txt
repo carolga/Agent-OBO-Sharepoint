@@ -1,0 +1,18 @@
+SYNTHETIC TEST FIXTURE - NOT REAL UNDERWRITING POLICY
+Do not use this document for actual loans or applicants.
+
+SOP ID: TEST-SOP-103
+Title: Demo appraisal and condominium review
+Revision: 1.0
+Status: Approved (synthetic test value only)
+Effective date: 2026-07-01
+Program: Test Home Program
+Jurisdiction: Test jurisdiction
+Owner: Demo Policy Owner
+
+For a fictional test case, compare the mock property summary with the mock
+appraisal note. If the test property is labeled as a condominium, also check
+the placeholder condominium-review worksheet. Refer missing or conflicting
+test labels to the Demo Policy Owner.
+
+These steps are fabricated for retrieval tests and are not appraisal guidance.

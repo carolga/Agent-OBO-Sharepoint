@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+
+name: underwriting-sop-private-agents
+requiredVersions:
+  extensions:
+    azure.ai.agents: ">=0.1.0-preview"
+services:
+  underwriting-sop-hosted:
+    codeConfiguration:
+      dependencyResolution: bundled
+      entryPoint: Underwriting.HostedAgent.dll
+      runtime: dotnet_10
+    container:
+      resources:
+        cpu: "0.5"
+        memory: 1Gi
+    env:
+      AZURE_AI_MODEL_DEPLOYMENT_NAME: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
+      HostedAgent__ProjectEndpoint: ${AZURE_AI_PROJECT_ENDPOINT}
+      HostedAgent__ModelDeployment: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
+      HostedAgent__ToolExecutorBaseUrl: ${UNDERWRITING_API_BASE_URL}
+      HostedAgent__ApiClientId: ${AZURE_API_CLIENT_ID}
+    host: azure.ai.agent
+    kind: hosted
+    language: csharp
+    name: underwriting-sop-hosted
+    project: src/Underwriting.HostedAgent
+    protocols:
+      - protocol: responses
+        version: 2.0.0
+    uses:
+      - underwriting-sop-private
+  underwriting-sop-private:
+    endpoint: ${AZURE_AI_PROJECT_ENDPOINT}
+    host: azure.ai.project

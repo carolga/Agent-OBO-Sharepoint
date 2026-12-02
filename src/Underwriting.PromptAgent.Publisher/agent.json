@@ -1,0 +1,4 @@
+{
+  "name": "underwriting-sop-prompt",
+  "modelDeploymentEnvironmentVariable": "AZURE_AI_MODEL_DEPLOYMENT_NAME"
+}

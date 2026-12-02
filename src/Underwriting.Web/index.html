@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Underwriting SOP access POC</title>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="frame masthead-content">
+        <div class="brand">
+          <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+            <rect width="38" height="38" rx="8" fill="#dcefee"/>
+            <path d="M12 11h10l4 4v12H12zm10 0v5h4m-10 4h6m-6 3h6" fill="none" stroke="#7153a5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>
+          <h1>Underwriting SOP workspace</h1>
+        </div>
+        <div class="account">
+          <p id="identity">Not signed in</p>
+          <button id="sign-in" type="button" disabled>Sign in or switch account</button>
+        </div>
+      </div>
+    </header>
+    <main class="frame">
+      <div class="notice"><strong>Synthetic data only.</strong> Search with your own SharePoint permissions. Do not enter borrower data.</div>
+      <div class="feedback">
+        <span id="request-wait" class="spinner" hidden aria-hidden="true"></span>
+        <p id="status" role="status"></p>
+        <button id="challenge" type="button" hidden>Complete additional sign-in</button>
+      </div>
+      <div class="workspace">
+        <section class="conversation" aria-labelledby="chat-heading">
+          <div class="conversation-header">
+            <div>
+              <h2 id="chat-heading">Agent chat</h2>
+              <p class="muted">Ask about a synthetic SOP and review its SharePoint sources.</p>
+            </div>
+            <div class="agent-choice">
+              <label for="agent">Agent</label>
+              <select id="agent" disabled>
+                <option value="prompt">Prompt agent</option>
+                <option value="hosted">Hosted agent</option>
+              </select>
+            </div>
+          </div>
+          <div class="session-bar" role="group" aria-label="Session controls">
+            <button id="new-session" type="button" disabled>New session</button>
+            <button id="resume-session" type="button" disabled>Resume saved session</button>
+            <button id="delete-session" class="danger" type="button" disabled>Delete saved session</button>
+          </div>
+          <div class="session-context" role="status" aria-live="polite">
+            <div>
+              <strong id="session-title">Not signed in</strong>
+              <p id="session-detail">Sign in to start or resume a conversation.</p>
+            </div>
+            <span id="session-reference"></span>
+          </div>
+          <div class="conversation-cost" id="conversation-cost" hidden>
+            <div class="cost-heading">
+              <strong>Conversation model estimate</strong>
+              <span id="conversation-cost-value"></span>
+            </div>
+            <p>USD retail estimate for saved successful turns only. Excludes failed requests and Azure hosting; not an invoice.</p>
+            <div id="conversation-breakdown"></div>
+            <p>Cached tokens are included in input; output includes reasoning tokens.</p>
+          </div>
+          <section id="transcript" aria-label="Current conversation"></section>
+          <div class="empty" id="chat-empty">
+            <h3>No turns to display</h3>
+            <p>Sign in to ask a question or resume a saved session.</p>
+          </div>
+          <div class="chat-wait" id="chat-wait" hidden aria-hidden="true">
+            <span class="spinner" aria-hidden="true"></span>
+            <div>
+              <strong id="chat-wait-title"></strong>
+              <p id="chat-wait-detail"></p>
+            </div>
+          </div>
+          <form id="chat-form" class="composer">
+            <label for="question">Question</label>
+            <textarea id="question" maxlength="2000" rows="3" placeholder="Search for gift. What does the retrieved SOP require?" required disabled></textarea>
+            <div class="composer-footer">
+              <p class="muted">Up to eight turns. Sessions expire 24 hours after the last saved turn. Saved sources are rechecked against your current permissions.</p>
+              <button id="send-chat" class="primary" type="submit" disabled>Send question</button>
+            </div>
+          </form>
+        </section>
+        <aside class="tools" aria-label="Search and diagnostics">
+          <section aria-labelledby="saved-heading">
+            <h2 id="saved-heading">Saved conversations</h2>
+            <p class="muted">Browse your unexpired sessions for both agents. Access is rechecked when you open one.</p>
+            <button id="browse-sessions" type="button" disabled>Browse saved conversations</button>
+            <div id="session-list"></div>
+          </section>
+          <section aria-labelledby="search-heading">
+            <h2 id="search-heading">Document search</h2>
+            <p class="muted">Look up authorized SharePoint documents without an agent.</p>
+            <form id="search-form">
+              <label for="query">Search terms</label>
+              <div class="search-fields">
+                <input id="query" name="query" minlength="2" maxlength="80" placeholder="e.g. gift" required disabled>
+                <button id="search" type="submit" disabled>Search</button>
+              </div>
+            </form>
+            <section id="results" aria-label="Authorized results"></section>
+          </section>
+          <section aria-labelledby="activity-heading">
+            <h2 id="activity-heading">Request activity</h2>
+            <p class="muted">Local times and server request IDs. Activity clears when you switch accounts or reload.</p>
+            <p class="activity-empty" id="activity-empty">Search, send a question, or resume a session to see request details here.</p>
+            <ol id="activity" aria-label="Recent requests"></ol>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

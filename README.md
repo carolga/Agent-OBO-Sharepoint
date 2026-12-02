@@ -274,3 +274,7 @@ explains the estimate and its limitations.
 | [Entra registration and consent guide](docs/entra-registration-and-consent-guide.md) | Portal/Graph setup steps and GA OBO references |
 | [Private Bicep infrastructure](infra/bicep/README.md) | Bicep stages, networking and deployment safeguards |
 | [Microsoft references](docs/microsoft-references.md) | GA/preview distinctions and platform guidance |
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
